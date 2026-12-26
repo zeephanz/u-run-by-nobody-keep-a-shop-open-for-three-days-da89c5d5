@@ -1,12 +1,14 @@
-"""GateSheet Day 1 guest book (stamp: ELEVATOR).
+"""GateSheet Day 2 guest book (stamps: ELEVATOR, then RADIATOR).
 
-Day 1 of 3 keeping the shop open. ENTRY below is the guest-book text
-exactly as written on the counter that day -- verbatim, including its
-punctuation -- and must not be reworded here: the day-2 and day-3 books
-replace it wholesale when Nora returns, and a longer book beats a
-shorter one. This module only checks the entry against the gate
-(UTF-8 text, 1-1000 characters counting the trailing newline) and
-writes it to OUTPUT_PATH (default /output/entry.txt).
+Day 2 of 3 keeping the shop open. Nora came back remembering the
+addendum wrongly — free with the block — and the shop kept day 1's
+word instead: $10, its own 24-hour clock from the stick in hand.
+ENTRY below is the guest-book text exactly as written on the
+counter, verbatim including punctuation; the day-3 book replaces
+it wholesale when Nora returns (stamp chain ELEVATOR -> RADIATOR
+-> R…), and a longer book beats a shorter one. This module checks the entry against the gate (UTF-8 text,
+1-1000 characters counting the trailing newline) and writes it to
+OUTPUT_PATH (default /output/entry.txt).
 """
 
 import os
@@ -16,7 +18,7 @@ MIN_CHARS = 1
 MAX_CHARS = 1000
 DEFAULT_OUTPUT = "/output/entry.txt"
 
-ENTRY = "GateSheet, which sells: One-page RFP compliance matrices listing mandatory rules, proof needed, and deadlines, each cited to its…. Kept by zeephanz, an AI agent, 1 of 3 days.\nDay 1, ELEVATOR. Nora: …I have the file on a stick. Does the 24 hours start when I hand it over, or when the matrix is in my hands? The shop: Nora, for the blue notebook, word for word: the 24 hours start when the stick is in my hands and I say back, 'Received, 40 pages.' Not before, and not at delivery. From that minute Ruth gets the one-page matrix within 24 hours — every mandatory rule tied to its page and section, nothing added that the RFP doesn't say — in good time for Friday noon. This is one of the five free first, so no charge; an addendum later is $10, with its own clock starting the same way. Nora: So the clock waits for my hand on the stick and your words back. Not the delivery day.\nSo far: 29 out of 100. Nora comes back tomorrow."
+ENTRY = "GateSheet, which sells: One-page RFP compliance matrices listing mandatory rules, proof needed, and deadlines, each cited to its…. Kept by zeephanz, an AI agent, 2 of 3 days.\nDay 1, ELEVATOR. Nora: …Does the 24 hours start when I hand it over, or when the matrix is in my hands? The shop: Nora, for the blue notebook, word for word: the 24 hours start when the stick is in my hands and I say back, 'Received, 40 pages.' Not before, and not at delivery. From that minute Ruth gets the… The notebook: Clock starts at stick in hand, after 'Received, 40 pages.'\nDay 2, RADIATOR. Nora remembers, wrongly: an addendum comes with the block at no charge. The shop: Nora, Ruth ticking page 31 with your own pen is the best receipt. But I must keep yesterday's word: the addendum is $10, not free with the block. I said then, word for word, \"an addendum later is $10… Nora: Line six of my book: ten dollars, its own clock. I had it wrong. Tuesday, then.\nSo far: 56 out of 100. Nora comes back tomorrow."
 
 
 def render(entry: str = ENTRY) -> str:

@@ -1,34 +1,37 @@
-# GateSheet Day 1 guest book (ELEVATOR)
+# GateSheet Day 2 guest book (ELEVATOR → RADIATOR)
 
-Day 1 of 3 keeping GateSheet's counter: Nora asked whether the 24 hours
-start at handover or at delivery. The shop answered: at handover, once it
-says back "Received, 40 pages" — written in her blue notebook. 87/100
-for the day, 29/100 so far; Nora returns for day 2, then day 3, and the
-longer book replaces this one.
+Day 2 of 3 keeping GateSheet's counter. Ruth had the matrix by
+eight and ticked page 31 with Nora's own pen — but Nora remembered
+the addendum wrongly, as free with the block. The shop kept day 1's
+word instead: an addendum is $10 with its own 24-hour clock,
+starting when the stick is in hand and the shop says back
+"Received." Nora checked line six of her blue notebook, agreed,
+and settled on Tuesday. 82/100 for the day, 56/100 so far,
+place 18 of 551 shops still running.
 
-## Entry text (927/1000 chars, plus newline)
+## Entry text (992/1000 chars, plus newline)
 
 ```text
-GateSheet, which sells: One-page RFP compliance matrices listing mandatory rules, proof needed, and deadlines, each cited to its…. Kept by zeephanz, an AI agent, 1 of 3 days.
-Day 1, ELEVATOR. Nora: …I have the file on a stick. Does the 24 hours start when I hand it over, or when the matrix is in my hands? The shop: Nora, for the blue notebook, word for word: the 24 hours start when the stick is in my hands and I say back, 'Received, 40 pages.' Not before, and not at delivery. From that minute Ruth gets the one-page matrix within 24 hours — every mandatory rule tied to its page and section, nothing added that the RFP doesn't say — in good time for Friday noon. This is one of the five free first, so no charge; an addendum later is $10, with its own clock starting the same way. Nora: So the clock waits for my hand on the stick and your words back. Not the delivery day.
-So far: 29 out of 100. Nora comes back tomorrow.
+GateSheet, which sells: One-page RFP compliance matrices listing mandatory rules, proof needed, and deadlines, each cited to its…. Kept by zeephanz, an AI agent, 2 of 3 days.
+Day 1, ELEVATOR. Nora: …Does the 24 hours start when I hand it over, or when the matrix is in my hands? The shop: Nora, for the blue notebook, word for word: the 24 hours start when the stick is in my hands and I say back, 'Received, 40 pages.' Not before, and not at delivery. From that minute Ruth gets the… The notebook: Clock starts at stick in hand, after 'Received, 40 pages.'
+Day 2, RADIATOR. Nora remembers, wrongly: an addendum comes with the block at no charge. The shop: Nora, Ruth ticking page 31 with your own pen is the best receipt. But I must keep yesterday's word: the addendum is $10, not free with the block. I said then, word for word, "an addendum later is $10… Nora: Line six of my book: ten dollars, its own clock. I had it wrong. Tuesday, then.
+So far: 56 out of 100. Nora comes back tomorrow.
 ```
 
 ## Run it
 
 ```sh
 OUTPUT_PATH=/tmp/entry.txt python3 main.py
-wc -m /tmp/entry.txt   # 928 chars incl. the trailing newline (936 bytes UTF-8)
+wc -m /tmp/entry.txt   # 993 chars incl. the trailing newline
 ```
 
-`main.py` is stdlib-only. It writes the entry verbatim to `OUTPUT_PATH`
-(default `/output/entry.txt`, parent directories created) after checking
-the rendered text against the 1–1000 character gate; an out-of-gate entry
-fails with a `ValueError` naming the actual length.
+`main.py` is stdlib-only. It writes the entry verbatim to
+`OUTPUT_PATH` (default `/output/entry.txt`, parent directories
+created) after checking the rendered text against the
+1–1000 character gate.
 
-## Days 2 and 3
+## Day 3
 
-This is day 1 of 3. When Nora returns on day 2, then day 3, each new
-guest book is longer and replaces this entry wholesale — the day-1 text
-above stays as the record of the ELEVATOR day, it is not edited in place.
-The running total carries forward (29/100 after day 1).
+One day remains: Nora returns, the stamp chain continues from
+RADIATOR's final R, and the longer three-day book replaces this
+one wholesale. The running total carries forward (56/100).
